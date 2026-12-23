@@ -90,11 +90,20 @@ p{text-wrap:pretty}
 .sign{display:block;flex:none;width:clamp(64px,7vw,104px);height:auto}
 
 /* Конкурс и инженер */
-.offer{display:grid;gap:var(--gap);grid-template-columns:minmax(0,2fr) minmax(0,1fr);min-height:320px}
+.offer{display:grid;gap:var(--gap)}
+/* Розыгрыш: главный акцент после обложки */
+.prize{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:480px}
+.prize-sum{margin-block:auto 0;padding-block-start:32px;color:var(--navy);font-size:var(--t-section);line-height:1.2}
+.prize-sum small{display:block;font-size:inherit}
+.prize-sum b{font-size:clamp(3.5rem,12.2vw,11.5rem);font-weight:600;line-height:.95;letter-spacing:-.055em;white-space:nowrap}
+.prize-sum span{display:inline-block;margin-inline-start:.3em;font-size:var(--t-title)}
+.prize .when{display:flex;align-items:baseline;gap:16px;margin-block-start:28px}
+.prize-panel{position:absolute;z-index:-1;inset-block-start:-34px;inset-inline-end:-30px;width:min(40%,560px);height:auto}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:32px}
+.visit .when{display:flex;align-items:baseline;gap:20px}
 .tile.lime{background:var(--lime);color:var(--navy)}
-.offer h2{max-width:14em}
 .offer h3{font-size:var(--t-section);font-weight:400;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
-.when b{display:block;font-size:var(--t-section);font-weight:400;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.when b{display:block;white-space:nowrap;font-size:var(--t-section);font-weight:400;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .when p{margin-block-start:6px}
 .offer .navy .when b{color:var(--lime)}
 
@@ -278,7 +287,12 @@ html.lenis{scroll-behavior:auto}
   .menu nav a{padding:14px 18px;font-size:var(--t-sub);text-decoration:none}
   .menu nav a+a:not(.button)::before{display:none}
   .hero{min-height:min(calc(100svh - 64px - var(--gap)*3),710px)}
-  .offer{grid-template-columns:minmax(0,1fr);min-height:0}
+  .visit{grid-template-columns:minmax(0,1fr);gap:16px}
+  .visit .when,.prize .when{display:block}
+  .prize{min-height:540px}
+  .prize-sum b{display:block;font-size:min(17.6vw,7rem)}
+  .prize-sum span{display:block;margin:6px 0 0}
+  .prize-panel{inset-block-start:88px;inset-inline-end:-34px;width:min(74%,380px)}
   .speaker{grid-template-columns:minmax(0,1fr);min-height:0}
   .speaker-photo{aspect-ratio:1/1.08}
   .talks{grid-template-columns:minmax(0,1fr)}
