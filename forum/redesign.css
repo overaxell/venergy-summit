@@ -328,5 +328,6 @@ html.lenis{scroll-behavior:auto}
   .footer .contact{display:grid;margin-block-end:12px}
   .footer{padding:24px;display:grid;justify-items:start;gap:6px}
 }
+@media(min-width:440px) and (max-width:760px){.prize{min-height:600px}.prize-panel{width:290px}}
 @media(max-width:359px){.header>.button{display:none}.menu{margin-inline-start:auto}}
 @media(min-width:761px){.header>.button{display:none}}
