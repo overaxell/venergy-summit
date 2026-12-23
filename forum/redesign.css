@@ -154,11 +154,12 @@ p{text-wrap:pretty}
 
 .agenda-time{transition:color .3s ease}
 .day{position:relative}
-.day svg{display:block;width:100%;max-width:400px;overflow:visible}
+.day svg{display:block;width:100%;overflow:visible}
 .day-arc,.day-lit{stroke-width:2;stroke-linecap:round}
 .day-arc{stroke:rgb(255 255 255/.22)}.day-lit{stroke:var(--lime)}
 .day-sun{fill:var(--lime)}.day-rays{stroke:var(--lime);stroke-width:2.4;stroke-linecap:round}
-.day-time{position:absolute;inset-inline-start:0;bottom:0;width:100%;max-width:400px;text-align:center;font-size:var(--t-section);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+/* Время ровно по центру и на одной высоте с солнцем в начале и конце дуги */
+.day-time{position:absolute;inset-inline:0;bottom:0;height:32.26%;display:flex;align-items:center;justify-content:center;font-size:var(--t-section);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 @media(max-width:1080px),(max-height:799px){.day{display:none}}
 @media(min-width:1081px) and (min-height:800px){.is-now .agenda-time{color:var(--focus)}}
 
