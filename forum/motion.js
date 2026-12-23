@@ -85,7 +85,7 @@ document.fonts.ready.then(()=>{
 // Ромбы поворачиваются на место, плитки поднимаются, фото раскрываются
 once($$('.sign'),(e,i)=>e.animate([{transform:'rotate(-90deg) scale(.6)'},{transform:'none'}],{duration:1100,delay:120+i*110,easing:OUT,fill:'backwards'}),{rootMargin:'0px 0px -6% 0px'});
 once($$('.topic,.offer>.tile'),(e,i)=>{e.classList.add('is-in');e.animate([{opacity:0,transform:'translateY(56px)'},{opacity:1,transform:'none'}],{duration:950,delay:i*80,easing:OUT,fill:'backwards'});},{rootMargin:'0px 0px -6% 0px'});
-once($$('.speaker,.venue'),box=>{const e=$('.speaker-photo,.venue-photo',box);e.classList.add('is-in');const r=getComputedStyle(e).borderTopLeftRadius;
+once([...$$('.person'),$('.venue')],box=>{const e=$('.person-photo,.venue-photo',box);e.classList.add('is-in');const r=getComputedStyle(e).borderTopLeftRadius;
   e.animate([{clipPath:`inset(100% 0 0 0 round ${r})`},{clipPath:`inset(0 0 0 0 round ${r})`}],{duration:1150,easing:INOUT,fill:'backwards'});
   $$('img,.venue-img',e).forEach(m=>m.animate([{scale:1.18},{scale:1}],{duration:1700,easing:OUT}));},{rootMargin:'0px 0px -22% 0px'});
 

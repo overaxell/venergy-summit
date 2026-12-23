@@ -91,14 +91,22 @@ p{text-wrap:pretty}
 
 /* Конкурс и инженер */
 .offer{display:grid;gap:var(--gap)}
-/* Розыгрыш: главный акцент после обложки */
-.prize{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:480px}
-.prize-sum{margin-block:auto 0;padding-block-start:32px;color:var(--navy);font-size:var(--t-section);line-height:1.2}
-.prize-sum small{display:block;font-size:inherit}
-.prize-sum b{font-size:clamp(3.5rem,12.2vw,11.5rem);font-weight:600;line-height:.95;letter-spacing:-.055em;white-space:nowrap}
-.prize-sum span{display:inline-block;margin-inline-start:.3em;font-size:var(--t-title)}
-.prize .when{display:flex;align-items:baseline;gap:16px;margin-block-start:28px}
-.prize-panel{position:absolute;z-index:-1;inset-block-start:-34px;inset-inline-end:-30px;width:min(40%,560px);height:auto}
+/* Розыгрыш: предмет на лаймовом поле, условия на белой карточке */
+.prize{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);padding:var(--gap)}
+.prize-art{display:grid;place-items:center;min-width:0;padding:16px 20px}
+.prize-art img{display:block;width:100%;max-width:560px;height:auto}
+.prize-card{display:flex;flex-direction:column;min-width:0;padding:36px 40px 40px;border-radius:var(--r-in);background:#fff}
+.prize-facts{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:24px 40px;margin-block:auto 0;padding-block:72px 32px;border-block-end:1px solid var(--line)}
+.prize-facts>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.prize-facts dd{margin:0;font-size:clamp(2rem,3.7vw,3.25rem);font-weight:600;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.prize-facts dt{margin-block-start:8px;color:var(--muted)}
+.prize-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-block-start:28px}
+.button.soft{background:var(--page)}
+@media(hover:hover){.button.soft:hover{background:var(--line)}}
+.partners{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:32px}
+.partners ul{display:flex;flex-wrap:wrap;align-items:center;gap:32px 88px}
+.partners img{display:block;width:clamp(200px,20vw,280px);height:auto}
+.partners .round{width:clamp(168px,15vw,208px)}
 .visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:32px}
 .visit .when{display:flex;align-items:baseline;gap:20px}
 .tile.lime{background:var(--lime);color:var(--navy)}
@@ -108,13 +116,16 @@ p{text-wrap:pretty}
 .offer .navy .when b{color:var(--lime)}
 
 /* Спикер */
-.speaker{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,2fr);min-height:560px}
-.speaker-photo{position:relative;padding:0;overflow:hidden;background:#9b9b9b}
-.speaker-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.role{margin-block-start:14px;font-size:var(--t-sub);color:var(--muted)}
-.talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.talks span{display:block;font-size:var(--t-section);line-height:1.2;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
-.talks p{margin-block-start:10px;max-width:32em}
+.people-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
+.people-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-block-start:36px}
+.person-photo{aspect-ratio:1/1.12;overflow:hidden;border-radius:var(--r-in);background:#dedede}
+.person-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.person-text{padding-block-start:20px}
+.person h3{font-size:var(--t-section);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.person h3+p{margin-block-start:8px}
+.person-talks{display:grid;gap:8px;margin-block-start:16px}
+.person-talks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.person-talks b{font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
 
 /* Программа */
 .program{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
@@ -238,7 +249,7 @@ form[aria-busy=true] .button{background:#d5e6b2;color:#244512}
 
 /* Движение: исходные состояния только при работающем скрипте */
 .motion .hero h1:not(.is-in),.motion .hero-lead:not(.is-in),.motion .hero-foot:not(.is-in),.motion main h2:not(.is-in),.motion .topic:not(.is-in),.motion .offer>.tile:not(.is-in){opacity:0}
-.motion .speaker-photo:not(.is-in),.motion .venue-photo:not(.is-in){clip-path:inset(100% 0 0 0)}
+.motion .person-photo:not(.is-in),.motion .venue-photo:not(.is-in){clip-path:inset(100% 0 0 0)}
 .is-split{display:flow-root}
 [tabindex="-1"]:focus{outline:none}
 .line{display:block;overflow:hidden;padding-block:.12em .2em;margin-block-end:-.32em;position:relative;top:-.12em;white-space:nowrap}
@@ -288,14 +299,20 @@ html.lenis{scroll-behavior:auto}
   .menu nav a+a:not(.button)::before{display:none}
   .hero{min-height:min(calc(100svh - 64px - var(--gap)*3),710px)}
   .visit{grid-template-columns:minmax(0,1fr);gap:16px}
-  .visit .when,.prize .when{display:block}
-  .prize{min-height:540px}
-  .prize-sum b{display:block;font-size:min(17.6vw,7rem)}
-  .prize-sum span{display:block;margin:6px 0 0}
-  .prize-panel{inset-block-start:88px;inset-inline-end:-34px;width:min(74%,380px)}
-  .speaker{grid-template-columns:minmax(0,1fr);min-height:0}
-  .speaker-photo{aspect-ratio:1/1.08}
-  .talks{grid-template-columns:minmax(0,1fr)}
+  .visit .when{display:block}
+  .prize{grid-template-columns:minmax(0,1fr)}
+  .prize-art{padding:12px 16px 8px}.prize-art img{max-width:400px}
+  .prize-card{padding:24px 20px 20px}
+  .prize-facts{grid-template-columns:minmax(0,1fr);gap:18px;margin-block:0;padding-block:28px 24px}
+  .prize-facts dd{font-size:min(2.25rem,9.6vw)}.prize-facts dt{margin-block-start:4px}
+  .prize-actions{flex-direction:column-reverse;gap:8px;margin-block-start:20px}.prize-actions .button{width:100%}
+  .partners{grid-template-columns:minmax(0,1fr);gap:24px}.partners ul{gap:28px 36px}
+  .partners img{width:clamp(130px,40vw,220px)}.partners .round{width:min(38vw,170px)}
+  .people-list{grid-template-columns:minmax(0,1fr);gap:28px;margin-block-start:24px}
+  .person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
+  .person-photo{border-radius:var(--r-field)}
+  .person-talks li{display:block}.person-talks b{display:block}
+  .person-text{padding:0}.person-text p,.person-talks{font-size:var(--t-small);line-height:1.5}
   .hero-text{gap:26px;justify-content:flex-end;padding-top:clamp(262px,35svh,300px)}
   .hero-lead{margin-block-start:14px;font-size:var(--t-body);line-height:1.5;color:#d3e1ea}
   .event-date span{color:#d3e1ea}
@@ -328,6 +345,5 @@ html.lenis{scroll-behavior:auto}
   .footer .contact{display:grid;margin-block-end:12px}
   .footer{padding:24px;display:grid;justify-items:start;gap:6px}
 }
-@media(min-width:440px) and (max-width:760px){.prize{min-height:600px}.prize-panel{width:290px}}
 @media(max-width:359px){.header>.button{display:none}.menu{margin-inline-start:auto}}
 @media(min-width:761px){.header>.button{display:none}}
