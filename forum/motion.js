@@ -20,7 +20,7 @@ if(day){
     for(const r of rows){const y=r.getBoundingClientRect().top;if(y<=line&&y<end-60)cur=r;}
     const past=end<=line,key=past?'end':cur;if(key===active)return;
     $('.is-now')?.classList.remove('is-now');active=key;cur.classList.add('is-now');
-    goal=past||cur===rows[rows.length-1]?b:mins($('.agenda-time',cur).textContent.slice(0,5));
+    goal=past||cur===rows[rows.length-1]?b:/^\d/.test($('.agenda-time',cur).textContent)?mins($('.agenda-time',cur).textContent.slice(0,5)):goal;
     if(calm){now=goal;show();}else if(!raf)raf=requestAnimationFrame(step);};
   let queued=0;const ask=()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;pick();});};
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
